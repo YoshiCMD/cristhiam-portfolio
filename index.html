@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristhiam Poma Mamani – Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0F19;
+    --surface: #131926;
+    --surface2: #1C2333;
+    --border: rgba(255,255,255,0.08);
+    --accent: #3EFFD4;
+    --accent2: #6B9FFF;
+    --text: #E8EDF5;
+    --muted: #7A8499;
+    --gold: #F5C842;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(11,15,25,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(62,255,212,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(107,159,255,0.07) 0%, transparent 60%);
+  }
+  .grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 1000px; }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted);
+    max-width: 600px; line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .tag.highlight { border-color: rgba(62,255,212,0.3); color: var(--accent); background: rgba(62,255,212,0.05); }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    padding: 0.7rem 1.6rem; border-radius: 2px;
+    text-decoration: none; transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0B0F19;
+  }
+  .btn-primary:hover { background: #5cffd9; }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--muted); background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 3rem;
+  }
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--accent);
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-meta { padding-top: 0.2rem; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em; line-height: 1.8;
+  }
+  .exp-company {
+    font-size: 12px; font-weight: 500;
+    color: var(--accent2);
+    margin-top: 0.25rem;
+  }
+  .exp-role {
+    font-size: 1.05rem; font-weight: 500;
+    color: var(--text); margin-bottom: 0.75rem;
+  }
+  .exp-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .exp-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 1px; color: var(--muted);
+    background: var(--surface);
+  }
+  .pill.active { border-color: rgba(107,159,255,0.4); color: var(--accent2); background: rgba(107,159,255,0.05); }
+
+  /* SKILLS */
+  .skills-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(62,255,212,0.25); transform: translateY(-2px); }
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-item {
+    font-size: 13px; font-weight: 400;
+    padding: 0.3rem 0.7rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text);
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(245,200,66,0.3); transform: translateY(-3px); }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 40px; font-weight: 500;
+    color: rgba(255,255,255,0.04);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .project-name {
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--text); margin-bottom: 0.75rem;
+  }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .project-stat {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--surface); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: 'DM Mono', monospace; }
+  .contact-val { font-size: 0.95rem; color: var(--text); }
+  .contact-val a { color: var(--accent2); text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+  .edu-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    margin-top: 1rem;
+  }
+  .edu-degree { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+  .edu-school { font-size: 0.88rem; color: var(--muted); }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); margin-top: 0.5rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-label { animation: fadeUp 0.6s ease both; }
+  h1 { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-tags { animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-cta { animation: fadeUp 0.7s 0.4s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">CPM.dev</span>
+  <ul class="nav-links">
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <p class="hero-label">// Full Stack Developer · La Paz, Bolivia</p>
+    <h1>Cristhiam<br><em>Poma</em> Mamani</h1>
+    <p class="hero-sub">Backend specialist con +5 años construyendo sistemas escalables, plataformas de pagos y aplicaciones reales. Especializado en Spring Boot, Golang y AWS.</p>
+    <div class="hero-tags">
+      <span class="tag highlight">Spring Boot</span>
+      <span class="tag highlight">Golang</span>
+      <span class="tag highlight">AWS</span>
+      <span class="tag">Vue.js</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Stripe</span>
+      <span class="tag">CI/CD</span>
+      <span class="tag">REST APIs</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Contáctame</a>
+      <a href="https://www.linkedin.com/in/cristhiam-poma-mamani-078721109/" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="container">
+    <p class="section-label">// 01 — trayectoria</p>
+    <h2>Experiencia</h2>
+    <div class="exp-grid">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">Dic 2022 – Presente</div>
+          <div class="exp-company">NCoding · Remote</div>
+        </div>
+        <div>
+          <div class="exp-role">Full Stack Developer</div>
+          <div class="exp-desc">Desarrollo de plataforma educativa de gran escala para cursos, certificaciones y pagos online. Integración con Stripe (pagos, reembolsos, disputas) y D2L Brightspace. Gestión de infraestructura en AWS y optimización de queries SQL en PostgreSQL. Implementación de pipelines CI/CD y refactoring de código legacy.</div>
+          <div class="exp-pills">
+            <span class="pill active">Spring Boot</span>
+            <span class="pill active">Vue.js</span>
+            <span class="pill active">AWS</span>
+            <span class="pill active">Stripe</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">CloudWatch</span>
+            <span class="pill">EC2 / ECS / S3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">Mar 2019 – Nov 2022</div>
+          <div class="exp-company">Vulcan · La Paz</div>
+        </div>
+        <div>
+          <div class="exp-role">Backend Developer</div>
+          <div class="exp-desc">Diseño y desarrollo del ERP Kraken desde cero, utilizado por más de 100 empresas. APIs consumidas por POS, apps móviles y sistemas web. Integraciones de pago (QR, tarjeta) y facturación electrónica. Comunicación en tiempo real con WebSockets. Sistemas de reportería con JasperReports.</div>
+          <div class="exp-pills">
+            <span class="pill active">Spring Boot</span>
+            <span class="pill active">Golang</span>
+            <span class="pill">WebSockets</span>
+            <span class="pill">JasperReports</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">Sep 2017 – Mar 2019</div>
+          <div class="exp-company">Vulcan · La Paz</div>
+        </div>
+        <div>
+          <div class="exp-role">Mobile Developer — Android / iOS</div>
+          <div class="exp-desc">Desarrollo de aplicaciones móviles Android (Java) e iOS (Swift). App Univida SOAT con integración de pagos. Marketplace BuynSell con chat en tiempo real usando Firebase. App empresarial RedEnlace con funcionalidades OCR.</div>
+          <div class="exp-pills">
+            <span class="pill active">Android / Java</span>
+            <span class="pill active">iOS / Swift</span>
+            <span class="pill">Firebase</span>
+            <span class="pill">OCR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">2015 – 2017</div>
+          <div class="exp-company">New Vision Data · La Paz</div>
+        </div>
+        <div>
+          <div class="exp-role">Mobile / AR & VR Developer</div>
+          <div class="exp-desc">Experiencias AR/VR con Unity y Blender. Aplicaciones VR interactivas (Google Cardboard). Apps Android para educación y seguimiento de datos. Participación en sistemas de inventario y POS.</div>
+          <div class="exp-pills">
+            <span class="pill active">Unity</span>
+            <span class="pill active">Blender</span>
+            <span class="pill">Android</span>
+            <span class="pill">AR / VR</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface);">
+  <div class="container">
+    <p class="section-label">// 02 — stack técnico</p>
+    <h2>Skills</h2>
+    <div class="skills-layout">
+      <div class="skill-card">
+        <div class="skill-card-title">Backend</div>
+        <div class="skill-list">
+          <span class="skill-item">Spring Boot</span>
+          <span class="skill-item">Java</span>
+          <span class="skill-item">Golang</span>
+          <span class="skill-item">REST APIs</span>
+          <span class="skill-item">WebSockets</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Cloud & DevOps</div>
+        <div class="skill-list">
+          <span class="skill-item">AWS EC2</span>
+          <span class="skill-item">S3</span>
+          <span class="skill-item">RDS</span>
+          <span class="skill-item">ECS</span>
+          <span class="skill-item">CloudFront</span>
+          <span class="skill-item">IAM</span>
+          <span class="skill-item">CI/CD</span>
+          <span class="skill-item">Nginx</span>
+          <span class="skill-item">Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Bases de Datos</div>
+        <div class="skill-list">
+          <span class="skill-item">PostgreSQL</span>
+          <span class="skill-item">MySQL</span>
+          <span class="skill-item">Oracle</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Frontend & Mobile</div>
+        <div class="skill-list">
+          <span class="skill-item">Vue.js</span>
+          <span class="skill-item">Android</span>
+          <span class="skill-item">iOS / Swift</span>
+          <span class="skill-item">Unity</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Integraciones</div>
+        <div class="skill-list">
+          <span class="skill-item">Stripe</span>
+          <span class="skill-item">Firebase</span>
+          <span class="skill-item">D2L Brightspace</span>
+          <span class="skill-item">JasperReports</span>
+          <span class="skill-item">SNS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Idiomas</div>
+        <div class="skill-list">
+          <span class="skill-item">Español — Nativo</span>
+          <span class="skill-item">Inglés — Básico</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="container">
+    <p class="section-label">// 03 — proyectos destacados</p>
+    <h2>Proyectos</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-name">Pasa la Prueba</div>
+        <div class="project-desc">App educativa móvil para preparación a exámenes de admisión universitaria. Backend PHP + MySQL, desplegado en AWS (EC2, RDS, S3) con Nginx y SSL.</div>
+        <div class="project-stat">↑ 10,000+ descargas · ~10,000 usuarios · Co-fundador</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-name">Kraken ERP</div>
+        <div class="project-desc">Sistema ERP construido desde cero con Spring Boot. Usado por más de 100 empresas reales. Incluye POS, facturación electrónica e integraciones de pago QR/tarjeta.</div>
+        <div class="project-stat">↑ 100+ empresas activas</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-name">Univida (SOAT)</div>
+        <div class="project-desc">Plataforma de seguros con alto volumen de transacciones. Backend escalable y app móvil Android con integración de pagos.</div>
+        <div class="project-stat">↑ Alto volumen transaccional</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-name">Kraken Store</div>
+        <div class="project-desc">Backend e-commerce con Spring Boot. Integrado con el ecosistema Kraken (POS, facturador, inventario).</div>
+        <div class="project-stat">↑ Producción activa</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-name">BuynSell</div>
+        <div class="project-desc">Marketplace móvil con chat en tiempo real usando Firebase. Plataforma de compra y venta entre usuarios, desarrollada en Android (Java).</div>
+        <div class="project-stat">↑ Chat en tiempo real · Android</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-name">MAIVVS</div>
+        <div class="project-desc">Backend informacional de salud desarrollado en Golang. API REST optimizada para consulta de datos médicos.</div>
+        <div class="project-stat">↑ Golang · REST API</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">// 04 — contacto</p>
+    <h2>Hablemos</h2>
+    <div class="contact-inner">
+      <div>
+        <p style="color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem;">Disponible para proyectos freelance, posiciones remotas o colaboraciones. No dudes en escribirme.</p>
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val"><a href="mailto:cristhiam.poma.m@gmail.com">cristhiam.poma.m@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Teléfono</div>
+              <div class="contact-val">+591 75225526</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-val"><a href="https://www.linkedin.com/in/cristhiam-poma-mamani-078721109/" target="_blank">cristhiam-poma-mamani</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Ubicación</div>
+              <div class="contact-val">La Paz, Bolivia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom: 1rem;">// educación</p>
+        <div class="edu-box">
+          <div class="edu-degree">Licenciatura en Ciencias de la Computación</div>
+          <div class="edu-school">Universidad Mayor de San Andrés — Bolivia</div>
+          <div class="edu-year">2015</div>
+        </div>
+        <div class="edu-box" style="margin-top: 1rem;">
+          <div class="edu-degree">Auxiliar de Docencia — Bases de Datos (SQL)</div>
+          <div class="edu-school">Universidad Mayor de San Andrés</div>
+          <div class="edu-year">2014 – 2015 · ~40 estudiantes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Cristhiam Poma Mamani — 2025</span>
+  <span>Full Stack Developer · La Paz, Bolivia</span>
+</footer>
+
+</body>
+</html>
